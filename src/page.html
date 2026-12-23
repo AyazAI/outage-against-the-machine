@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Outage Against the Machine</title>
+<meta name="description" content="Type when your power goes off. Get a day plan for the washing machine, the water motor and everything you need to charge.">
+<meta property="og:title" content="Outage Against the Machine">
+<meta property="og:description" content="Type when your power goes off. It plans your day around the cuts.">
+<meta property="og:image" content="https://ayazai.github.io/outage-against-the-machine/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>/*CSS*/</style>
+</head>
+<body>
+<header id="hero">
+  <div id="words"><h1>Outage Against the Machine</h1><div id="now"><div class="clock" id="clock"></div><p id="say"></p></div><button class="b" id="play">Play the day</button></div>
+  <svg id="house" role="img" aria-label="A house cut open to show each room. It goes dark during power cuts and shows what is running."></svg>
+</header>
+
+<section id="ask" class="band"><div class="in">
+  <div><label for="cuts"><h2>When does your power go?</h2></label>
+    <textarea id="cuts" spellcheck="false" autocomplete="off"></textarea>
+    <p class="hint">Type it any way you like, or paste the message you were sent. “10-12, 2-4pm” and “1 hour every 4 hours from 7am” both work.</p></div>
+  <div><h3>Read as</h3><div id="chips"></div><p id="note"></p>
+    <div class="row" style="margin-top:12px"><button class="b" id="offnow">Power just went</button><button class="b" id="save">Save these times</button><span id="saved" class="row"></span><button class="b" id="share">Copy link for neighbours</button></div></div>
+</div></section>
+
+<main class="band"><div class="in">
+  <div class="head"><h2 id="verdict" aria-live="polite"></h2>
+    <div class="row"><button class="b" id="d0">Today, from now</button><button class="b" id="d1">Tomorrow</button></div></div>
+  <div class="g"><strong>Time of day</strong><input type="range" id="t" min="0" max="1439" step="1" aria-label="Time of day"></div>
+  <div class="g" id="cutrow"><div><strong>Power cuts</strong><br><span style="font-size:15px;color:var(--soft)">Drag on the bar to add one</span></div><div class="track" id="cuttrack"></div></div>
+  <div id="jobs"></div>
+  <div class="g"><div></div><div class="hours" id="hours"></div></div>
+  <div id="add"><h3>Add something</h3><div class="row" id="presets"></div><p id="warn" role="alert" hidden></p></div>
+  <div class="row" style="margin-top:24px"><button class="b main" id="ics">Add to calendar with reminders</button><button class="b" id="copy">Copy plan as text</button><button class="b" id="print">Print</button></div>
+</div></main>
+
+<section id="home" class="band"><div class="in">
+  <div><h2>Your home</h2><div class="fs" id="fs"></div></div>
+  <div><h2>Your UPS</h2><label class="tick" style="margin-top:8px"><input type="checkbox" id="upson"> I have a UPS or inverter battery</label>
+    <div id="upsbox"><div class="fs" id="ufs" style="margin-top:4px"></div><p id="upsay"></p><p id="upsub"></p><div id="upsbar" aria-hidden="true"></div></div></div>
+</div></section>
+
+<footer class="band"><div class="in">
+  <p><strong>Don’t use this for medical equipment.</strong> Cut times change without warning and this plan can be wrong. This page doesn’t know your real schedule. It only knows the times typed into it.</p>
+  <p>No AI in this one: it’s a search that tries start times and keeps the best plan. Everything stays in your browser. <a href="https://github.com/AyazAI/outage-against-the-machine">Code on GitHub</a>, MIT licence.</p>
+</div></footer>
+<div id="toast" role="status" hidden></div>
+<script>/*JS*/</script>
+</body>
+</html>
